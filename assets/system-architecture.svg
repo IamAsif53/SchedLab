@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 668" width="1200" height="668" role="img" aria-label="SchedLab Three-Layer Decoupled System Architecture">
+  <defs>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <linearGradient id="bgArch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090A0D"/>
+      <stop offset="100%" stop-color="#0C0F15"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="668" rx="16" fill="url(#bgArch)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="666.5" rx="15.5" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <circle cx="44" cy="39" r="4" fill="#10B981"/>
+  <text x="58" y="43" class="sans" font-size="11.5" font-weight="700" fill="#E5E7EB" letter-spacing="1.4">SYSTEM ARCHITECTURE</text>
+  <text x="234" y="43" class="sans" font-size="11.5" fill="#64748B">Three-Layer Decoupled Design · Strict One-Way Boundaries</text>
+
+  <!-- Legend -->
+  <rect x="830" y="26" width="334" height="24" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <circle cx="850" cy="38" r="3.5" fill="#3B82F6"/>
+  <text x="860" y="42" class="sans" font-size="10.2" fill="#9CA3AF">UI Shell</text>
+  <circle cx="922" cy="38" r="3.5" fill="#8B5CF6"/>
+  <text x="932" y="42" class="sans" font-size="10.2" fill="#9CA3AF">Runtime Adapter</text>
+  <circle cx="1040" cy="38" r="3.5" fill="#10B981"/>
+  <text x="1050" y="42" class="sans" font-size="10.2" fill="#9CA3AF">Pure Engine</text>
+
+  <!-- LAYER 3: UI PRESENTATION SHELL -->
+  <rect x="36" y="72" width="1128" height="142" rx="14" fill="rgba(59,130,246,0.045)" stroke="rgba(59,130,246,0.28)" stroke-width="1.2"/>
+  <text x="58" y="96" class="sans" font-size="10.8" font-weight="700" fill="#60A5FA" letter-spacing="1.2">LAYER 3 · REACT PRESENTATION SHELL</text>
+  <text x="318" y="96" class="mono" font-size="10.5" fill="#64748B">src/components/ · React 19 · Tailwind v4 · Inline SVG</text>
+  <rect x="974" y="81" width="168" height="22" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.32)"/>
+  <text x="1058" y="96" text-anchor="middle" class="mono" font-size="9.8" fill="#93C5FD">DOM + SVG · &lt; 350 nodes</text>
+
+  <!-- L3 Cards: 4 cards x 255 + 3 gaps x 22 = 1086 (x=57..1143) -->
+  <g>
+    <rect x="57" y="114" width="255" height="82" rx="10" fill="#101217" stroke="rgba(255,255,255,0.10)"/>
+    <text x="75" y="139" class="mono" font-size="12.5" font-weight="600" fill="#F3F4F6">LaunchView</text>
+    <text x="75" y="159" class="sans" font-size="11" fill="#9CA3AF">3 scenario cards · neutral copy</text>
+    <text x="75" y="177" class="sans" font-size="11" fill="#64748B">Best per (scenario, seed) · Watch</text>
+  </g>
+  <g>
+    <rect x="334" y="114" width="255" height="82" rx="10" fill="#101217" stroke="rgba(59,130,246,0.35)"/>
+    <text x="352" y="139" class="mono" font-size="12.5" font-weight="600" fill="#F3F4F6">CockpitView · 100dvh</text>
+    <text x="352" y="159" class="sans" font-size="11" fill="#9CA3AF">TopBar · ReadyQueue · 4 Cores</text>
+    <text x="352" y="177" class="sans" font-size="11" fill="#64748B">I/O Strip · PCB Inspector · Log</text>
+  </g>
+  <g>
+    <rect x="611" y="114" width="255" height="82" rx="10" fill="#101217" stroke="rgba(255,255,255,0.10)"/>
+    <text x="629" y="139" class="mono" font-size="12.5" font-weight="600" fill="#F3F4F6">PostMortemView</text>
+    <text x="629" y="159" class="sans" font-size="11" fill="#9CA3AF">5-row table · PerClassTable</text>
+    <text x="629" y="177" class="sans" font-size="11" fill="#64748B">SVG RAM &amp; latency charts · Link</text>
+  </g>
+  <g>
+    <rect x="888" y="114" width="255" height="82" rx="10" fill="#101217" stroke="rgba(255,255,255,0.10)"/>
+    <text x="906" y="139" class="mono" font-size="12.5" font-weight="600" fill="#F3F4F6">ConceptsDrawer</text>
+    <text x="906" y="159" class="sans" font-size="11" fill="#9CA3AF">SVG process state diagram</text>
+    <text x="906" y="177" class="sans" font-size="11" fill="#64748B">4 algorithm guides · Hotkeys</text>
+  </g>
+
+  <!-- CONNECTOR 3 <-> 2 -->
+  <line x1="126" y1="215" x2="126" y2="256" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+  <rect x="138" y="226" width="248" height="22" rx="11" fill="#0D121D" stroke="rgba(59,130,246,0.32)"/>
+  <text x="262" y="241" text-anchor="middle" class="mono" font-size="9.8" fill="#93C5FD">DISPATCH · PREEMPT · SIGKILL</text>
+
+  <line x1="478" y1="259" x2="478" y2="218" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrViolet)"/>
+  <rect x="490" y="226" width="286" height="22" rx="11" fill="#12101F" stroke="rgba(139,92,246,0.32)"/>
+  <text x="633" y="241" text-anchor="middle" class="mono" font-size="9.8" fill="#C4B5FD">Shallow Immutable UiSnapshot (≤ 20 Hz)</text>
+
+  <line x1="870" y1="215" x2="870" y2="256" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrViolet)"/>
+  <rect x="882" y="226" width="184" height="22" rx="11" fill="#101217" stroke="rgba(255,255,255,0.12)"/>
+  <text x="974" y="241" text-anchor="middle" class="mono" font-size="9.6" fill="#9CA3AF">Validated URL &amp; Prefs</text>
+
+  <!-- LAYER 2: BROWSER RUNTIME ADAPTER -->
+  <rect x="36" y="260" width="1128" height="142" rx="14" fill="rgba(139,92,246,0.045)" stroke="rgba(139,92,246,0.28)" stroke-width="1.2"/>
+  <text x="58" y="284" class="sans" font-size="10.8" font-weight="700" fill="#A78BFA" letter-spacing="1.2">LAYER 2 · BROWSER RUNTIME ADAPTER</text>
+  <text x="334" y="284" class="mono" font-size="10.5" fill="#64748B">src/runtime/ &amp; src/audio/ · All Browser APIs Isolated Here</text>
+  <rect x="964" y="269" width="178" height="22" rx="6" fill="rgba(139,92,246,0.12)" stroke="rgba(139,92,246,0.32)"/>
+  <text x="1053" y="284" text-anchor="middle" class="mono" font-size="9.8" fill="#C4B5FD">Safe Guards · Zero Tearing</text>
+
+  <!-- L2 Cards: 5 cards x 204 + 4 gaps x 16.5 = 1086 (x=57..1143) -->
+  <g>
+    <rect x="57" y="302" width="204" height="82" rx="10" fill="#101217" stroke="rgba(139,92,246,0.35)"/>
+    <text x="73" y="327" class="mono" font-size="11.6" font-weight="600" fill="#F3F4F6">SimulationController</text>
+    <text x="73" y="347" class="sans" font-size="10.8" fill="#9CA3AF">rAF loop · 50 ms accumulator</text>
+    <text x="73" y="365" class="sans" font-size="10.8" fill="#64748B">Tab clamp 250 ms · Replay</text>
+  </g>
+  <g>
+    <rect x="277" y="302" width="204" height="82" rx="10" fill="#101217" stroke="rgba(255,255,255,0.10)"/>
+    <text x="293" y="327" class="mono" font-size="11.6" font-weight="600" fill="#F3F4F6">useSimulation()</text>
+    <text x="293" y="347" class="sans" font-size="10.8" fill="#9CA3AF">useSyncExternalStore hook</text>
+    <text x="293" y="365" class="sans" font-size="10.8" fill="#64748B">Tear-free React 19 bridge</text>
+  </g>
+  <g>
+    <rect x="498" y="302" width="204" height="82" rx="10" fill="#101217" stroke="rgba(255,255,255,0.10)"/>
+    <text x="514" y="327" class="mono" font-size="11.6" font-weight="600" fill="#F3F4F6">url.ts</text>
+    <text x="514" y="347" class="sans" font-size="10.8" fill="#9CA3AF">parseScenarioParam whitelist</text>
+    <text x="514" y="365" class="sans" font-size="10.8" fill="#64748B">parseSeedParam [1..999999]</text>
+  </g>
+  <g>
+    <rect x="718" y="302" width="204" height="82" rx="10" fill="#101217" stroke="rgba(255,255,255,0.10)"/>
+    <text x="734" y="327" class="mono" font-size="11.6" font-weight="600" fill="#F3F4F6">storage.ts</text>
+    <text x="734" y="347" class="sans" font-size="10.8" fill="#9CA3AF">localStorage schema v2</text>
+    <text x="734" y="365" class="sans" font-size="10.8" fill="#64748B">Keyed scenarioId:seed</text>
+  </g>
+  <g>
+    <rect x="939" y="302" width="204" height="82" rx="10" fill="#101217" stroke="rgba(255,255,255,0.10)"/>
+    <text x="955" y="327" class="mono" font-size="11.6" font-weight="600" fill="#F3F4F6">soundEngine.ts</text>
+    <text x="955" y="347" class="sans" font-size="10.8" fill="#9CA3AF">Procedural Web Audio API</text>
+    <text x="955" y="365" class="sans" font-size="10.8" fill="#64748B">Post-hoc cues · Mute safe</text>
+  </g>
+
+  <!-- CONNECTOR 2 <-> 1 -->
+  <line x1="138" y1="403" x2="138" y2="444" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <rect x="150" y="414" width="234" height="22" rx="11" fill="#0B1412" stroke="rgba(16,185,129,0.34)"/>
+  <text x="267" y="429" text-anchor="middle" class="mono" font-size="9.8" fill="#6EE7B7">applyCommand() + stepTick()</text>
+
+  <line x1="484" y1="403" x2="484" y2="444" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <rect x="496" y="414" width="198" height="22" rx="11" fill="#0B1412" stroke="rgba(16,185,129,0.34)"/>
+  <text x="595" y="429" text-anchor="middle" class="mono" font-size="9.8" fill="#6EE7B7">runBenchmarkSuite()</text>
+
+  <line x1="786" y1="447" x2="786" y2="406" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <rect x="798" y="414" width="268" height="22" rx="11" fill="#0B1412" stroke="rgba(16,185,129,0.34)"/>
+  <text x="932" y="429" text-anchor="middle" class="mono" font-size="9.8" fill="#6EE7B7">EngineState · RunSummary · Samples</text>
+
+  <!-- LAYER 1: PURE HEADLESS ENGINE -->
+  <rect x="36" y="448" width="1128" height="176" rx="14" fill="rgba(16,185,129,0.045)" stroke="rgba(16,185,129,0.34)" stroke-width="1.3"/>
+  <text x="58" y="472" class="sans" font-size="10.8" font-weight="700" fill="#34D399" letter-spacing="1.2">LAYER 1 · PURE HEADLESS ENGINE</text>
+  <text x="302" y="472" class="mono" font-size="10.5" fill="#64748B">src/engine/ · Pure TypeScript Kernel (Runnable in Node / Vitest)</text>
+  <rect x="814" y="457" width="328" height="22" rx="6" fill="rgba(239,68,68,0.10)" stroke="rgba(239,68,68,0.32)"/>
+  <text x="978" y="472" text-anchor="middle" class="mono" font-size="9.6" fill="#FCA5A5">NO React · DOM · window · Math.random · Date.now</text>
+
+  <!-- L1 Row 1: 3 cards x 348 + 2 gaps x 21 = 1086 (x=57..1143) -->
+  <g>
+    <rect x="57" y="490" width="348" height="54" rx="9" fill="#101217" stroke="rgba(16,185,129,0.22)"/>
+    <text x="75" y="513" class="mono" font-size="12" font-weight="600" fill="#34D399">prng.ts</text>
+    <text x="75" y="531" class="sans" font-size="10.8" fill="#9CA3AF">Mulberry32 seeded PRNG · intRange · floatRange · pick</text>
+  </g>
+  <g>
+    <rect x="426" y="490" width="348" height="54" rx="9" fill="#101217" stroke="rgba(16,185,129,0.22)"/>
+    <text x="444" y="513" class="mono" font-size="12" font-weight="600" fill="#34D399">scenarios.ts</text>
+    <text x="444" y="531" class="sans" font-size="10.8" fill="#9CA3AF">warmup (46%) · rush (63%) · incident (80%) + benign growers</text>
+  </g>
+  <g>
+    <rect x="795" y="490" width="348" height="54" rx="9" fill="#101217" stroke="rgba(16,185,129,0.34)"/>
+    <text x="813" y="513" class="mono" font-size="12" font-weight="600" fill="#34D399">simulation.ts</text>
+    <text x="813" y="531" class="sans" font-size="10.8" fill="#9CA3AF">stepTick (10 phases) · applyCommand · recording flag</text>
+  </g>
+
+  <!-- L1 Row 2 -->
+  <g>
+    <rect x="57" y="556" width="348" height="54" rx="9" fill="#101217" stroke="rgba(16,185,129,0.22)"/>
+    <text x="75" y="579" class="mono" font-size="12" font-weight="600" fill="#34D399">schedulers/</text>
+    <text x="75" y="597" class="sans" font-size="10.8" fill="#9CA3AF">FIFO · SJF · RR (q=2.0s) · Priority+Aging · OOM Watchdog</text>
+  </g>
+  <g>
+    <rect x="426" y="556" width="348" height="54" rx="9" fill="#101217" stroke="rgba(16,185,129,0.22)"/>
+    <text x="444" y="579" class="mono" font-size="12" font-weight="600" fill="#34D399">metrics.ts</text>
+    <text x="444" y="597" class="sans" font-size="10.8" fill="#9CA3AF">Eff. latency · p95 · maxWait · perClassMetrics · OS rank</text>
+  </g>
+  <g>
+    <rect x="795" y="556" width="348" height="54" rx="9" fill="#101217" stroke="rgba(16,185,129,0.22)"/>
+    <text x="813" y="579" class="mono" font-size="12" font-weight="600" fill="#34D399">benchmark.ts</text>
+    <text x="813" y="597" class="sans" font-size="10.8" fill="#9CA3AF">Batch 4-algo comparator (&lt; 15 ms target) · transcript replay</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="647" text-anchor="middle" class="sans" font-size="10.8" fill="#64748B">
+    Verified in CI with Vitest (Node)  ·  Unit + 240-run Fuzz + CPU &amp; Leak-Free RAM Balance Gate  ·  Strict TypeScript  ·  Zero Backend
+  </text>
+</svg>

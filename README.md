@@ -22,13 +22,7 @@ This repository folder (`f:\PlanningGame`) is a **100% self-contained engineerin
 
 ### End-to-End Simulation & Benchmark Methodology
 
-```mermaid
-flowchart LR
-    A["1. Validate Input<br/>?scenario= & ?seed=<br/>(url.ts, 1..999999)"] --> B["2. Compile Workload<br/>Mulberry32 PRNG<br/>Deterministic Spawn Schedule"]
-    B --> C["3. Execute Live Shift<br/>Fixed 20 Hz Ticks (50 ms)<br/>Record commandLog"]
-    C --> D["4. Headless Replay Suite<br/>FIFO · SJF · RR · Priority+Aging<br/>Same Seed & OOM Watchdog (< 25 ms)"]
-    D --> E["5. Fair Benchmark Observatory<br/>Unbiased Latency · Max Wait<br/>Per-Class Table · Live Replay (1x/2x/4x)"]
-```
+![SchedLab End-to-End Simulation and Benchmark Methodology Pipeline](./assets/methodology-pipeline.svg)
 
 1. **Validate & seed:** Query parameters (`?scenario=`, `?seed=`) are strictly validated and clamped before entering the `Mulberry32` PRNG — guaranteeing bit-for-bit reproducible runs.
 2. **Generate deterministic schedule:** Compiles `ProcessSpawnSpec[]` with realistic bursts, deadlines, I/O blocks, benign warm-cache growers (capped `36–60 MB`), and unbounded RSS leaks (`DAEMON`).
@@ -38,48 +32,7 @@ flowchart LR
 
 ### 3-Layer System Architecture
 
-```mermaid
-flowchart TD
-    subgraph UI["Layer 3: React Presentation Shell (src/components/)"]
-        LV["LaunchView<br/>(3 Scenario Cards)"]
-        CV["CockpitView · 100dvh<br/>(TopBar · Queue · 4 Cores · I/O · Inspector · Log)"]
-        PM["PostMortemView<br/>(Table · Per-Class · SVG Charts)"]
-        DR["ConceptsDrawer<br/>(State Diagram & Shortcuts)"]
-    end
-
-    subgraph RT["Layer 2: Browser Runtime Adapter (src/runtime/ & src/audio/)"]
-        SC["SimulationController<br/>(rAF Accumulator · UiSnapshot · Replay)"]
-        HK["useSimulation()<br/>(useSyncExternalStore)"]
-        URL["url.ts<br/>(parseScenarioParam / parseSeedParam)"]
-        ST["storage.ts<br/>(localStorage v2 · keyed by scenario:seed)"]
-        AU["soundEngine.ts<br/>(Procedural Web Audio · Optional)"]
-    end
-
-    subgraph ENG["Layer 1: Pure Headless Engine (src/engine/) — Zero React/DOM Imports"]
-        PRNG["prng.ts<br/>(Mulberry32)"]
-        SCH["scenarios.ts<br/>(warmup · rush · incident)"]
-        SIM["simulation.ts<br/>(stepTick · applyCommand)"]
-        ALG["schedulers/<br/>(FIFO · SJF · RR · Priority+Aging · Watchdog)"]
-        MET["metrics.ts<br/>(Unbiased RunSummary & Per-Class Stats)"]
-        BM["benchmark.ts<br/>(Batch Headless Comparator)"]
-    end
-
-    LV -->|"start / watch"| SC
-    CV -->|"DISPATCH · PREEMPT · SIGKILL"| SC
-    PM -->|"retry / watch transcript / copy link"| SC
-    UI --> URL
-    UI --> ST
-    SC -->|"shallow immutable UiSnapshot"| HK
-    HK --> UI
-    SC --> SIM
-    SC --> ALG
-    SC --> AU
-    SIM --> PRNG
-    SCH --> PRNG
-    BM --> SIM
-    BM --> ALG
-    BM --> MET
-```
+![SchedLab Three-Layer Decoupled System Architecture](./assets/system-architecture.svg)
 
 > **Architectural Guarantee:** `src/engine/` has **zero** imports of React, DOM, `window`, `document`, `Math.random()`, or `Date.now()`. Identical inputs `(scenarioId, seed, algorithm)` always produce deeply equal results in both Node (Vitest) and the browser. Full details live in [docs/05_SYSTEM_ARCHITECTURE.md](./docs/05_SYSTEM_ARCHITECTURE.md).
 

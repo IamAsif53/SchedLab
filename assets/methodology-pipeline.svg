@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="SchedLab End-to-End Simulation and Benchmark Methodology Pipeline">
+  <defs>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090A0D"/>
+      <stop offset="100%" stop-color="#0D1016"/>
+    </linearGradient>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10B981"/>
+    </marker>
+    <clipPath id="c1"><rect x="36" y="72" width="200" height="168" rx="12"/></clipPath>
+    <clipPath id="c2"><rect x="268" y="72" width="200" height="168" rx="12"/></clipPath>
+    <clipPath id="c3"><rect x="500" y="72" width="200" height="168" rx="12"/></clipPath>
+    <clipPath id="c4"><rect x="732" y="72" width="200" height="168" rx="12"/></clipPath>
+    <clipPath id="c5"><rect x="964" y="72" width="200" height="168" rx="12"/></clipPath>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="330" rx="16" fill="url(#bgGrad)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="328.5" rx="15.5" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <circle cx="44" cy="40" r="4" fill="#3B82F6"/>
+  <text x="58" y="44" class="sans" font-size="11.5" font-weight="700" fill="#E5E7EB" letter-spacing="1.4">METHODOLOGY PIPELINE</text>
+  <text x="242" y="44" class="sans" font-size="11.5" fill="#64748B">End-to-End Deterministic Simulation &amp; Fair Benchmark Flow</text>
+  <rect x="920" y="27" width="244" height="24" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.09)"/>
+  <text x="1042" y="43" text-anchor="middle" class="mono" font-size="10.5" fill="#9CA3AF">Seeded · 20 Hz · Zero Fake Data</text>
+
+  <!-- CARD 01 -->
+  <g>
+    <rect x="36" y="72" width="200" height="168" rx="12" fill="#101217" stroke="rgba(59,130,246,0.34)" stroke-width="1.2"/>
+    <rect x="36" y="72" width="200" height="4" fill="#3B82F6" clip-path="url(#c1)"/>
+    <rect x="52" y="88" width="28" height="20" rx="5" fill="rgba(59,130,246,0.14)" stroke="rgba(59,130,246,0.35)"/>
+    <text x="66" y="102" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#60A5FA">01</text>
+    <!-- Shield icon -->
+    <path d="M210 90 l7 3 v5 c0 4.5 -3 7.5 -7 9 c-4 -1.5 -7 -4.5 -7 -9 v-5 z" fill="none" stroke="#60A5FA" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M207 98 l2 2 l4 -4" fill="none" stroke="#60A5FA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="130" class="sans" font-size="14" font-weight="600" fill="#F3F4F6">Validate Input</text>
+    <line x1="52" y1="142" x2="220" y2="142" stroke="rgba(255,255,255,0.07)"/>
+    <text x="52" y="160" class="mono" font-size="10.8" fill="#D1D5DB">?scenario= &amp; ?seed=</text>
+    <text x="52" y="177" class="sans" font-size="11.2" fill="#9CA3AF">Base-10 int [1..999999]</text>
+    <text x="52" y="194" class="sans" font-size="11.2" fill="#9CA3AF">Whitelist ScenarioId</text>
+    <rect x="52" y="207" width="168" height="21" rx="5" fill="#151820" stroke="rgba(255,255,255,0.06)"/>
+    <text x="136" y="221" text-anchor="middle" class="mono" font-size="9.8" fill="#60A5FA">src/runtime/url.ts</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="238" y1="156" x2="262" y2="156" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
+
+  <!-- CARD 02 -->
+  <g>
+    <rect x="268" y="72" width="200" height="168" rx="12" fill="#101217" stroke="rgba(139,92,246,0.34)" stroke-width="1.2"/>
+    <rect x="268" y="72" width="200" height="4" fill="#8B5CF6" clip-path="url(#c2)"/>
+    <rect x="284" y="88" width="28" height="20" rx="5" fill="rgba(139,92,246,0.14)" stroke="rgba(139,92,246,0.35)"/>
+    <text x="298" y="102" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A78BFA">02</text>
+    <!-- Grid/wave icon -->
+    <rect x="435" y="90" width="6" height="6" rx="1.2" fill="none" stroke="#A78BFA" stroke-width="1.3"/>
+    <rect x="443" y="90" width="6" height="6" rx="1.2" fill="none" stroke="#A78BFA" stroke-width="1.3"/>
+    <rect x="435" y="98" width="6" height="6" rx="1.2" fill="none" stroke="#A78BFA" stroke-width="1.3"/>
+    <rect x="443" y="98" width="6" height="6" rx="1.2" fill="#A78BFA" fill-opacity="0.45" stroke="#A78BFA" stroke-width="1.3"/>
+    <text x="284" y="130" class="sans" font-size="14" font-weight="600" fill="#F3F4F6">Compile Workload</text>
+    <line x1="284" y1="142" x2="452" y2="142" stroke="rgba(255,255,255,0.07)"/>
+    <text x="284" y="160" class="mono" font-size="10.8" fill="#D1D5DB">Mulberry32 PRNG</text>
+    <text x="284" y="177" class="sans" font-size="11.2" fill="#9CA3AF">Bursts, I/O &amp; deadlines</text>
+    <text x="284" y="194" class="sans" font-size="11.2" fill="#9CA3AF">Caches vs. RSS leaks</text>
+    <rect x="284" y="207" width="168" height="21" rx="5" fill="#151820" stroke="rgba(255,255,255,0.06)"/>
+    <text x="368" y="221" text-anchor="middle" class="mono" font-size="9.8" fill="#A78BFA">scenarios.ts · prng.ts</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="470" y1="156" x2="494" y2="156" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
+
+  <!-- CARD 03 -->
+  <g>
+    <rect x="500" y="72" width="200" height="168" rx="12" fill="#101217" stroke="rgba(245,158,11,0.36)" stroke-width="1.2"/>
+    <rect x="500" y="72" width="200" height="4" fill="#F59E0B" clip-path="url(#c3)"/>
+    <rect x="516" y="88" width="28" height="20" rx="5" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.38)"/>
+    <text x="530" y="102" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FBBF24">03</text>
+    <!-- CPU icon -->
+    <rect x="669" y="92" width="10" height="10" rx="2" fill="none" stroke="#FBBF24" stroke-width="1.35"/>
+    <path d="M672 89 v3 M676 89 v3 M672 102 v3 M676 102 v3 M666 95 h3 M666 99 h3 M679 95 h3 M679 99 h3" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round"/>
+    <text x="516" y="130" class="sans" font-size="14" font-weight="600" fill="#F3F4F6">Execute Live Shift</text>
+    <line x1="516" y1="142" x2="684" y2="142" stroke="rgba(255,255,255,0.07)"/>
+    <text x="516" y="160" class="mono" font-size="10.8" fill="#D1D5DB">20 Hz ticks (50 ms)</text>
+    <text x="516" y="177" class="sans" font-size="11.2" fill="#9CA3AF">10-phase tick physics</text>
+    <text x="516" y="194" class="sans" font-size="11.2" fill="#9CA3AF">Record commandLog</text>
+    <rect x="516" y="207" width="168" height="21" rx="5" fill="#151820" stroke="rgba(255,255,255,0.06)"/>
+    <text x="600" y="221" text-anchor="middle" class="mono" font-size="9.8" fill="#FBBF24">simulation.ts</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="702" y1="156" x2="726" y2="156" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
+
+  <!-- CARD 04 -->
+  <g>
+    <rect x="732" y="72" width="200" height="168" rx="12" fill="#101217" stroke="rgba(239,68,68,0.34)" stroke-width="1.2"/>
+    <rect x="732" y="72" width="200" height="4" fill="#EF4444" clip-path="url(#c4)"/>
+    <rect x="748" y="88" width="28" height="20" rx="5" fill="rgba(239,68,68,0.14)" stroke="rgba(239,68,68,0.38)"/>
+    <text x="762" y="102" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F87171">04</text>
+    <!-- Layers icon -->
+    <path d="M906 89 l8 4 l-8 4 l-8 -4 z" fill="none" stroke="#F87171" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M898 97 l8 4 l8 -4" fill="none" stroke="#F87171" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M898 101 l8 4 l8 -4" fill="none" stroke="#F87171" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="748" y="130" class="sans" font-size="14" font-weight="600" fill="#F3F4F6">Headless Replay</text>
+    <line x1="748" y1="142" x2="916" y2="142" stroke="rgba(255,255,255,0.07)"/>
+    <text x="748" y="160" class="mono" font-size="10.8" fill="#D1D5DB">FIFO · SJF · RR (2s)</text>
+    <text x="748" y="177" class="sans" font-size="11.2" fill="#9CA3AF">Priority + Aging policy</text>
+    <text x="748" y="194" class="sans" font-size="11.2" fill="#9CA3AF">Shared OOM watchdog</text>
+    <rect x="748" y="207" width="168" height="21" rx="5" fill="#151820" stroke="rgba(255,255,255,0.06)"/>
+    <text x="832" y="221" text-anchor="middle" class="mono" font-size="9.8" fill="#F87171">target &lt; 15 ms (4 runs)</text>
+  </g>
+
+  <!-- Arrow 4->5 -->
+  <line x1="934" y1="156" x2="958" y2="156" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
+
+  <!-- CARD 05 -->
+  <g>
+    <rect x="964" y="72" width="200" height="168" rx="12" fill="#101217" stroke="rgba(16,185,129,0.38)" stroke-width="1.2"/>
+    <rect x="964" y="72" width="200" height="4" fill="#10B981" clip-path="url(#c5)"/>
+    <rect x="980" y="88" width="28" height="20" rx="5" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.38)"/>
+    <text x="994" y="102" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#34D399">05</text>
+    <!-- Bar chart icon -->
+    <path d="M1133 104 v-6 M1138 104 v-12 M1143 104 v-9" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+    <text x="980" y="130" class="sans" font-size="14" font-weight="600" fill="#F3F4F6">Fair Observatory</text>
+    <line x1="980" y1="142" x2="1148" y2="142" stroke="rgba(255,255,255,0.07)"/>
+    <text x="980" y="160" class="mono" font-size="10.8" fill="#D1D5DB">Eff. latency &amp; p95</text>
+    <text x="980" y="177" class="sans" font-size="11.2" fill="#9CA3AF">Max wait &amp; per-class</text>
+    <text x="980" y="194" class="sans" font-size="11.2" fill="#9CA3AF">Ranked by OS metrics</text>
+    <rect x="980" y="207" width="168" height="21" rx="5" fill="#151820" stroke="rgba(255,255,255,0.06)"/>
+    <text x="1064" y="221" text-anchor="middle" class="mono" font-size="9.8" fill="#34D399">PostMortemView</text>
+  </g>
+
+  <!-- Visual Replay Loopback Arc -->
+  <path d="M 1064 240 L 1064 274 Q 1064 282 1056 282 L 608 282 Q 600 282 600 274 L 600 247"
+        fill="none" stroke="rgba(16,185,129,0.55)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowEmerald)"/>
+  <rect x="616" y="269" width="432" height="24" rx="12" fill="#0B1412" stroke="rgba(16,185,129,0.38)"/>
+  <text x="832" y="285" text-anchor="middle" class="mono" font-size="10.2" fill="#34D399">Visual Replay — Any run (incl. You) at 1×/2×/4× · recording = false</text>
+
+  <!-- Bottom note -->
+  <text x="600" y="314" text-anchor="middle" class="sans" font-size="10.8" fill="#64748B">
+    Identical seed  ·  Identical physics engine  ·  Identical command contract  ·  Bit-for-bit reproducible in Node &amp; Browser
+  </text>
+</svg>
