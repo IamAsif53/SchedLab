@@ -18,6 +18,73 @@ This repository folder (`f:\PlanningGame`) is a **100% self-contained engineerin
 
 ---
 
+## Methodology & System Architecture
+
+### End-to-End Simulation & Benchmark Methodology
+
+```mermaid
+flowchart LR
+    A["1. Validate Input<br/>?scenario= & ?seed=<br/>(url.ts, 1..999999)"] --> B["2. Compile Workload<br/>Mulberry32 PRNG<br/>Deterministic Spawn Schedule"]
+    B --> C["3. Execute Live Shift<br/>Fixed 20 Hz Ticks (50 ms)<br/>Record commandLog"]
+    C --> D["4. Headless Replay Suite<br/>FIFO · SJF · RR · Priority+Aging<br/>Same Seed & OOM Watchdog (< 25 ms)"]
+    D --> E["5. Fair Benchmark Observatory<br/>Unbiased Latency · Max Wait<br/>Per-Class Table · Live Replay (1x/2x/4x)"]
+```
+
+1. **Validate & seed:** Query parameters (`?scenario=`, `?seed=`) are strictly validated and clamped before entering the `Mulberry32` PRNG — guaranteeing bit-for-bit reproducible runs.
+2. **Generate deterministic schedule:** Compiles `ProcessSpawnSpec[]` with realistic bursts, deadlines, I/O blocks, benign warm-cache growers (capped `36–60 MB`), and unbounded RSS leaks (`DAEMON`).
+3. **Step fixed-timestep physics:** `stepTick()` advances integer `50 ms` ticks through a strict 10-phase order (spawn → I/O resume → deadlines → CPU/context-switch/thermals → RAM/growth → OOM grace → SLA check → wait/samples → completion) while logging user commands into `commandLog` when `recording === true`.
+4. **Benchmark fairly:** On shift end or crash, the exact same workload runs headlessly through **FIFO**, **SJF**, **Round-Robin (`q = 2.0s`)**, and **Priority + Aging** under an identical disclosed `earlyoom`-style watchdog (`≥ 120 MB` growth & `≥ 72%` RAM).
+5. **Analyze & replay visually:** Computes survivorship-bias-free metrics (`effectiveAvgLatencySec`, `p95LatencySec`, `maxWaitSec`, `perClassMetrics`) ranked by OS metrics first — and lets users visually replay **any** of the 5 runs (including `You`) at `1× / 2× / 4×`.
+
+### 3-Layer System Architecture
+
+```mermaid
+flowchart TD
+    subgraph UI["Layer 3: React Presentation Shell (src/components/)"]
+        LV["LaunchView<br/>(3 Scenario Cards)"]
+        CV["CockpitView · 100dvh<br/>(TopBar · Queue · 4 Cores · I/O · Inspector · Log)"]
+        PM["PostMortemView<br/>(Table · Per-Class · SVG Charts)"]
+        DR["ConceptsDrawer<br/>(State Diagram & Shortcuts)"]
+    end
+
+    subgraph RT["Layer 2: Browser Runtime Adapter (src/runtime/ & src/audio/)"]
+        SC["SimulationController<br/>(rAF Accumulator · UiSnapshot · Replay)"]
+        HK["useSimulation()<br/>(useSyncExternalStore)"]
+        URL["url.ts<br/>(parseScenarioParam / parseSeedParam)"]
+        ST["storage.ts<br/>(localStorage v2 · keyed by scenario:seed)"]
+        AU["soundEngine.ts<br/>(Procedural Web Audio · Optional)"]
+    end
+
+    subgraph ENG["Layer 1: Pure Headless Engine (src/engine/) — Zero React/DOM Imports"]
+        PRNG["prng.ts<br/>(Mulberry32)"]
+        SCH["scenarios.ts<br/>(warmup · rush · incident)"]
+        SIM["simulation.ts<br/>(stepTick · applyCommand)"]
+        ALG["schedulers/<br/>(FIFO · SJF · RR · Priority+Aging · Watchdog)"]
+        MET["metrics.ts<br/>(Unbiased RunSummary & Per-Class Stats)"]
+        BM["benchmark.ts<br/>(Batch Headless Comparator)"]
+    end
+
+    LV -->|"start / watch"| SC
+    CV -->|"DISPATCH · PREEMPT · SIGKILL"| SC
+    PM -->|"retry / watch transcript / copy link"| SC
+    UI --> URL
+    UI --> ST
+    SC -->|"shallow immutable UiSnapshot"| HK
+    HK --> UI
+    SC --> SIM
+    SC --> ALG
+    SC --> AU
+    SIM --> PRNG
+    SCH --> PRNG
+    BM --> SIM
+    BM --> ALG
+    BM --> MET
+```
+
+> **Architectural Guarantee:** `src/engine/` has **zero** imports of React, DOM, `window`, `document`, `Math.random()`, or `Date.now()`. Identical inputs `(scenarioId, seed, algorithm)` always produce deeply equal results in both Node (Vitest) and the browser. Full details live in [docs/05_SYSTEM_ARCHITECTURE.md](./docs/05_SYSTEM_ARCHITECTURE.md).
+
+---
+
 ## Verified Local Environment
 
 | Tool | Version Detected | Status |
